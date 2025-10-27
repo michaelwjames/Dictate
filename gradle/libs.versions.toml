@@ -13,6 +13,7 @@ activity = "1.11.0"
 constraintlayout = "2.2.1"
 openaiJava = "3.5.3"
 preference = "1.2.1"
+kotlin = "1.9.20"
 
 [libraries]
 colorpicker = { module = "com.github.QuadFlask:colorpicker", version.ref = "colorpicker" }
@@ -32,4 +33,4 @@ preference = { group = "androidx.preference", name = "preference", version.ref =
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

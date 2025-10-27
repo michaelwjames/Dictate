@@ -2,4 +2,6 @@
 <resources>
     <string name="app_name">Dictate Wear</string>
     <string name="title_activity_settings">Settings</string>
+
+    <item type="drawable" name="ic_launcher">@android:drawable/sym_def_app_icon</item>
 </resources>
