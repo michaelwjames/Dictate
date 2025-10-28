@@ -4,14 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.Text
-import androidx.compose.material.TextField
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.material.Text
+import androidx.compose.material.TextField
+import androidx.wear.compose.material.*
 
 class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,26 +25,45 @@ class SettingsActivity : ComponentActivity() {
 fun SettingsScreen() {
     val context = androidx.compose.ui.platform.LocalContext.current
     var apiKey by remember { mutableStateOf(Preferences.getApiKey(context) ?: "") }
+    var hapticFeedback by remember { mutableStateOf(Preferences.getHapticFeedback(context)) }
 
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    Scaffold(
+        vignette = { VignettePosition.TopAndBottom },
     ) {
-        Text("API Key")
-        TextField(
-            value = apiKey,
-            onValueChange = {
-                apiKey = it
-                Preferences.setApiKey(context, it)
-            },
-            label = { Text("Groq API Key") }
-        )
+        ScalingLazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            item {
+                Text("API Key")
+            }
+            item {
+                TextField(
+                    value = apiKey,
+                    onValueChange = {
+                        apiKey = it
+                        Preferences.setApiKey(context, it)
+                    },
+                    label = { Text("Groq API Key") }
+                )
+            }
+            item {
+                ToggleChip(
+                    checked = hapticFeedback,
+                    onCheckedChange = {
+                        hapticFeedback = it
+                        Preferences.setHapticFeedback(context, it)
+                    },
+                    label = { Text("Haptic Feedback") }
+                )
+            }
+            item {
+                Chip(
+                    onClick = { /* TODO: Implement model selection */ },
+                    label = { Text("AI Model") }
+                )
+            }
+        }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun SettingsPreview() {
-    SettingsScreen()
 }
